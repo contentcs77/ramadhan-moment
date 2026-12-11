@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS77 Ramadhan &amp; Komunitas — Kabar, Ibadah &amp; Hikmah</title>
+
+  <!-- Meta Tag SEO & Social Sharing (Open Graph / Twitter Card) -->
+  <meta name="description" content="Ruang berbagi kabar war takjil, suasana tarawih, majelis taklim, setor hafalan, jadwal shalat & hitung mundur ibadah, doa harian, serta hikmah lintas generasi oleh CS77." />
+  <meta name="author" content="CS77 Web &amp; App Developer" />
+  <link rel="canonical" href="https://contoh-domain-cs77.my.id/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CS77 Ramadhan &amp; Komunitas — Kabar, Ibadah &amp; Hikmah" />
+  <meta property="og:description" content="Sakral, kekinian, dan ramah lintas generasi. Info takjil, tarawih, majelis taklim, doa harian, dan kata bijak berganti tiap menit." />
+  <meta property="og:image" content="https://contoh-domain-cs77.my.id/assets/logo-cs77.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CS77 Ramadhan &amp; Komunitas" />
+  <meta name="twitter:description" content="Berbagi kebaikan, menjaga adab, dan menguatkan sesama bersama CS77." />
+
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-soft: #eef5f1;
+      --text: #162620;
+      --muted: #52665e;
+      --primary: #0f5c44;
+      --primary-2: #177a5b;
+      --accent: #c88a2b;
+      --accent-soft: #fdf4e4;
+      --brand-blue: #1565c0;
+      --brand-orange: #f57c00;
+      --border: #dce6e0;
+      --shadow: 0 8px 24px rgba(15, 92, 68, 0.08);
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1713;
+      --surface: #13231d;
+      --surface-soft: #192f27;
+      --text: #edf5f1;
+      --muted: #a6bdb3;
+      --primary: #259b74;
+      --primary-2: #34b88c;
+      --accent: #e0a33e;
+      --accent-soft: #292112;
+      --border: #253d34;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Topbar CS77 */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--brand-blue);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      border-right: 4px solid var(--brand-orange);
+      font-size: 0.95rem;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .util-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover { border-color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover { background: var(--primary-2); }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Hero Ibadah & Kalender */
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), #093b2b);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(135deg, #124937, #09241b);
+      border: 1px solid var(--border);
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .hijri-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .countdown-box {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffd479;
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .prayer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .prayer-slot {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .prayer-slot strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    /* Banner Penanda Halaman Terpisah */
+    .gateway-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gateway-quote {
+      font-style: italic;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    /* Anti Bullying Banner */
+    .adab-banner {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter & Form */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    textarea { min-height: 78px; resize: vertical; }
+
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cat-tag {
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .post-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comment-list {
+      margin-top: 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.88rem;
+    }
+
+    .comment-item {
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .comment-item:last-child { border-bottom: none; }
+
+    /* Halaman Terpisah: Doa & Hikmah */
+    .page-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quote-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .quote-timer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .arabic {
+      font-size: 1.35rem;
+      text-align: right;
+      line-height: 2;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+
+    .latin {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    /* Footer CS77 */
+    .cs77-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .cs77-motto {
+      color: var(--brand-blue);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 35;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 11px 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-top: 3px solid transparent;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      border-top-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Header CS77 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="brand-badge">CS77</div>
+        <div>
+          <div class="brand-title">Kabar &amp; Ibadah Ramadhan</div>
+          <div class="brand-sub">Give me your problem, I give you the solution</div>
+        </div>
+      </div>
+      <div class="util-actions">
+        <button class="btn btn-sm" id="fontSizeBtn" title="Ubah ukuran huruf">A+</button>
+        <button class="btn btn-sm" id="themeBtn" title="Ganti mode terang/gelap">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Kalender Ganda, Countdown & Waktu Shalat -->
+    <section class="hero-card">
+      <div class="date-row">
+        <span id="masehiDate">Memuat tanggal Masehi...</span>
+        <span class="hijri-pill" id="hijriDate">Kalender Hijriyah</span>
+      </div>
+
+      <div class="countdown-box">
+        <div>
+          <div style="font-size:0.82rem; opacity:0.9;">Hitung Mundur Waktu Ibadah Terdekat</div>
+          <div class="countdown-big" id="countdownText">Menghitung...</div>
+        </div>
+        <div>
+          <label for="citySelect" style="font-size:0.78rem; display:block; opacity:0.85;">Wilayah Jadwal</label>
+          <select id="citySelect" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3); padding:6px 8px; border-radius:8px;">
+            <option value="bogor" style="color:#111;">Bogor / Cisarua &amp; Sekitarnya</option>
+            <option value="jakarta" style="color:#111;">DKI Jakarta</option>
+            <option value="sragen" style="color:#111;">Sragen / Solo Raya</option>
+            <option value="bandung" style="color:#111;">Bandung</option>
+            <option value="yogyakarta" style="color:#111;">Yogyakarta</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prayer-grid" id="prayerGrid"></div>
+    </section>
+
+    <!-- ================= HALAMAN 1: BERANDA KOMUNITAS ================= -->
+    <section id="page-feed">
+      <!-- Penanda Jelas ke Halaman Terpisah -->
+      <div class="gateway-banner">
+        <div>
+          <strong style="color:var(--primary);">Halaman Terpisah: Ruang Doa &amp; Hikmah (60 Detik)</strong>
+          <div class="gateway-quote" id="previewQuote">Memuat kata bijak pilihan...</div>
+        </div>
+        <button class="btn btn-accent btn-sm" id="goDoaBtn">Buka Halaman Doa &amp; Hikmah →</button>
+      </div>
+
+      <!-- Kampanye Anti-Bullying yang Santun -->
+      <div class="adab-banner">
+        <div>
+          <strong>🤝 Kampanye Anti-Bullying &amp; Adab Berkomentar:</strong>
+          Satu ejekan bisa membekas bertahun-tahun; satu kalimat baik bisa menguatkan seharian. Mari jaga lisan dan jempol kita.
+        </div>
+        <button class="btn btn-sm" id="openAdabBtn">Baca Adab</button>
+      </div>
+
+      <!-- Filter Kategori -->
+      <div class="filter-bar" id="categoryBar">
+        <button class="chip active" data-cat="Semua">Semua Kabar</button>
+        <button class="chip" data-cat="War Takjil">War Takjil</button>
+        <button class="chip" data-cat="Suasana Tarawih">Suasana Tarawih</button>
+        <button class="chip" data-cat="Majelis Taklim">Majelis Taklim</button>
+        <button class="chip" data-cat="Setor Hafalan">Setor Hafalan</button>
+        <button class="chip" data-cat="Berbagi Berkah">Berbagi Berkah</button>
+      </div>
+
+      <!-- Form Bagikan Kabar -->
+      <div class="card">
+        <h3 style="margin:0 0 8px 0;">Bagikan Kabar atau Progres Kebaikan</h3>
+        <p style="margin:0 0 10px 0; font-size:0.86rem; color:var(--muted);">
+          Mulai dari lingkup keluarga &amp; komunitas, lalu bagikan info takjil, tarawih, jadwal kajian, atau setor hafalan dengan bahasa yang santun.
+        </p>
+        <form id="postForm" class="form-grid">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+            <input type="text" id="authorInput" placeholder="Nama / Keluarga / Majelis (cth: Kel. Budi)" required />
+            <select id="categoryInput">
+              <option value="War Takjil">War Takjil</option>
+              <option value="Suasana Tarawih">Suasana Tarawih</option>
+              <option value="Majelis Taklim">Majelis Taklim</option>
+              <option value="Setor Hafalan">Setor Hafalan</option>
+              <option value="Berbagi Berkah">Berbagi Berkah</option>
+            </select>
+          </div>
+          <input type="text" id="locationInput" placeholder="Lokasi / Masjid / Link Maps atau YouTube (opsional)" />
+          <textarea id="contentInput" placeholder="Tulis kabar seru, info majelis taklim, atau catatan setor hafalan..." required></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label style="font-size:0.85rem; color:var(--muted);">
+              Foto (otomatis dikompresi): <input type="file" id="photoInput" accept="image/*" style="margin-top:4px;" />
+            </label>
+            <button type="submit" class="btn btn-primary">+ Terbitkan Kabar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Daftar Postingan -->
+      <div id="feedList"></div>
+    </section>
+
+    <!-- ================= HALAMAN 2: RUANG DOA & HIKMAH (TERPISAH) ================= -->
+    <section id="page-doa" class="hidden">
+      <div class="page-header-bar">
+        <div>
+          <span class="cat-tag">HALAMAN TERPISAH • IBADAH &amp; REFLEKSI</span>
+          <h2 style="margin:4px 0 0 0; font-size:1.15rem;">Doa Pilihan &amp; Kata-Kata Bijak</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" id="backFeedBtn">← Kembali ke Beranda</button>
+      </div>
+
+      <!-- Kata Bijak Berganti Setiap 1 Menit -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <strong>Kata-Kata Bijak Lintas Latar Belakang (Berganti Tiap 1 Menit)</strong>
+          <span class="quote-timer" id="quoteTimerText">Berganti dalam 60 detik</span>
+        </div>
+
+        <div class="quote-box">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--primary); margin-bottom:6px;" id="quoteSource">Sumber</div>
+          <div style="font-size:1.05rem; font-weight:600;" id="quoteBody">Memuat kutipan...</div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="togglePauseQuoteBtn">⏸ Jeda</button>
+          <button class="btn btn-sm" id="nextQuoteBtn">⏭ Berikutnya</button>
+          <button class="btn btn-sm" id="copyQuoteBtn">📋 Salin Kutipan</button>
+        </div>
+      </div>
+
+      <!-- Kumpulan Doa -->
+      <div class="card">
+        <h3 style="margin:0 0 12px 0;">Doa Niat Puasa, Berbuka, Senin–Kamis &amp; Harian</h3>
+        <div id="doaList" style="display:grid; gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- Branding CS77 & Etalase Usaha -->
+    <footer class="cs77-footer">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:800; font-size:1rem;">CS77 — Web &amp; Aplikasi Berbasis Web</div>
+          <div class="cs77-motto">“Give me your problem, I give you the solution”</div>
+        </div>
+        <span class="cat-tag">Etalase Karya &amp; Solusi Digital</span>
+      </div>
+      <p style="margin:10px 0 0 0; font-size:0.88rem; color:var(--muted);">
+        Dikembangkan oleh <strong>CS77</strong> sebagai bagian dari perjalanan membangun solusi web praktis untuk keluarga, komunitas, majelis taklim, UMKM, dan operasional usaha. Butuh aplikasi web custom atau digitalisasi alur kerja? Hubungi CS77.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Modal Kampanye Anti-Bullying -->
+  <div class="modal-backdrop" id="adabModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Adab Berinteraksi &amp; Kampanye Anti-Bullying</h3>
+        <button class="btn btn-sm" id="closeAdabBtn">✕</button>
+      </div>
+      <p style="font-size:0.92rem;">
+        Di era serba cepat dan layar sentuh, satu kalimat candaan yang merendahkan atau komentar sarkastik sering dianggap sepele oleh penulisnya—padahal bisa meninggalkan luka mental yang panjang bagi penerimanya.
+      </p>
+      <ul style="font-size:0.9rem; padding-left:18px; color:var(--muted);">
+        <li><strong>Saling Menguatkan:</strong> Hargai proses orang lain (termasuk saat setor hafalan atau berbagi info sederhana).</li>
+        <li><strong>Hindari Ejekan &amp; Label Buruk:</strong> Perbedaan pendapat soal tempat takjil, lokasi kajian, atau cara beribadah disikapi dengan lapang dada.</li>
+        <li><strong>Ramah Semua Usia:</strong> Gunakan bahasa yang sopan agar nyaman dibaca anak muda hingga orang tua kita.</li>
+      </ul>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="btn btn-primary btn-sm" id="agreeAdabBtn">Saya Siap Menjaga Adab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah (2 Halaman Jelas) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" id="navFeedBtn">🏠 Beranda Kabar</button>
+      <button class="nav-btn" id="navDoaBtn">🕌 Doa &amp; Hikmah (60s)</button>
+    </div>
+  </nav>
+
+  <script>
+    // Jadwal Waktu Ibadah Contoh per Kota (dapat disesuaikan/dihubungkan ke API jadwal shalat)
+    const PRAYER_SCHEDULES = {
+      bogor:      { label: "Bogor / Cisarua", imsak: "04:33", subuh: "04:43", dzuhur: "11:58", ashar: "15:23", maghrib: "18:10", isya: "19:24" },
+      jakarta:    { label: "DKI Jakarta",     imsak: "04:32", subuh: "04:42", dzuhur: "11:59", ashar: "15:24", maghrib: "18:11", isya: "19:25" },
+      sragen:     { label: "Sragen / Solo",   imsak: "04:15", subuh: "04:25", dzuhur: "11:44", ashar: "15:08", maghrib: "17:55", isya: "19:08" },
+      bandung:    { label: "Bandung",         imsak: "04:29", subuh: "04:39", dzuhur: "11:55", ashar: "15:20", maghrib: "18:08", isya: "19:21" },
+      yogyakarta: { label: "Yogyakarta",      imsak: "04:18", subuh: "04:28", dzuhur: "11:47", ashar: "15:11", maghrib: "17:58", isya: "19:11" }
+    };
+
+    const QUOTES = [
+      { source: "QS. Al-Baqarah: 185 (Refleksi Kemudahan)", text: "Allah menghendaki kemudahan bagimu, dan tidak menghendaki kesukaran bagimu." },
+      { source: "Pesan Kebaikan Lintas Generasi", text: "Kata-kata yang lembut menumbuhkan kepercayaan; sikap yang sabar menenangkan keadaan." },
+      { source: "Nelson Mandela", text: "Pendidikan adalah senjata paling ampuh yang bisa kamu gunakan untuk mengubah dunia—dan empati adalah kuncinya." },
+      { source: "Nasihat Bijak Kehidupan", text: "Tidak semua hal harus dibalas cepat; kadang diam yang santun menyelamatkan banyak hubungan." },
+      { source: "QS. Al-Insyirah: 6", text: "Sesungguhnya bersama kesulitan ada kemudahan." },
+      { source: "Prinsip Kerja & Solusi CS77", text: "Masalah kecil yang ditangani dengan tepat hari ini akan menghemat banyak waktu dan tenaga di esok hari." }
+    ];
+
+    const DOA_LIST = [
+      {
+        title: "Doa Niat Puasa Ramadhan",
+        arabic: "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى",
+        latin: "Nawaitu shauma ghadin 'an ada'i fardhi syahri Ramadhana hadzihis sanati lillahi ta'ala.",
+        meaning: "Aku niat berpuasa esok hari untuk menunaikan kewajiban di bulan Ramadhan tahun ini karena Allah Ta'ala."
+      },
+      {
+        title: "Doa Berbuka Puasa",
+        arabic: "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ",
+        latin: "Allahumma laka shumtu wa bika aamantu wa 'ala rizqika afthortu birahmatika ya arhamar rahimin.",
+        meaning: "Ya Allah, untuk-Mu aku berpuasa, kepada-Mu aku beriman, dan atas rezeki-Mu aku berbuka, dengan rahmat-Mu wahai Yang Maha Penyayang."
+      },
+      {
+        title: "Doa Niat Puasa Sunnah Senin–Kamis",
+        arabic: "نَوَيْتُ صَوْمَ يَوْمَ الِاثْنَيْنِ / الْخَمِيسِ سُنَّةً لِلَّهِ تَعَالَى",
+        latin: "Nawaitu shauma yaumal itsnaini [atau: al-khamisi] sunnatan lillahi ta'ala.",
+        meaning: "Aku niat berpuasa pada hari Senin [atau: Kamis] sunnah karena Allah Ta'ala."
+      },
+      {
+        title: "Doa Mohon Kebaikan Dunia & Akhirat",
+        arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        latin: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adzaban nar.",
+        meaning: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka."
+      }
+    ];
+
+    let posts = [
+      {
+        id: 1,
+        author: "Keluarga Pak Hendra",
+        category: "War Takjil",
+        location: "Depan Masjid Al-Falah • 16:30 WIB",
+        content: "Alhamdulillah barusan lewat sini, kolak pisang dan gorengan hangatnya masih banyak. Cocok buat yang baru pulang kerja sambil nunggu adzan Maghrib.",
+        photo: "",
+        reactions: { "Mantap Jiwa": 9, "Ngiler Pol": 14, "Info Valid": 7, "Gas Merapat": 5 },
+        comments: ["Barakallah infonya, Pak!", "Izin meluncur arah sana habis Ashar."]
+      },
+      {
+        id: 2,
+        author: "Majelis Taklim Nurul Iman",
+        category: "Majelis Taklim",
+        location: "Ruang Utama Masjid • Ba'da Tarawih",
+        content: "Kajian malam ini membahas Adab Menjaga Lisan & Saling Menguatkan di Tengah Komunitas. Terbuka untuk umum, ajak keluarga ya.",
+        photo: "",
+        reactions: { "Mantap Jiwa": 12, "Ngiler Pol": 0, "Info Valid": 11, "Gas Merapat": 8 },
+        comments: ["InsyaAllah hadir bersama orang tua."]
+      },
+      {
+        id: 3,
+        author: "Aisyah (Setor Hafalan)",
+        category: "Setor Hafalan",
+        location: "Catatan Tilawah Harian",
+        content: "Setoran hari ini: muraja'ah Juz 30 (An-Naba sampai At-Takwir) dan menambah 5 ayat baru. Mohon doanya agar istiqamah.",
+        photo: "",
+        reactions: { "Mantap Jiwa": 16, "Ngiler Pol": 0, "Info Valid": 4, "Gas Merapat": 10 },
+        comments: ["MasyaAllah, semangat terus Aisyah!"]
+      }
+    ];
+
+    let activeCategory = "Semua";
+    let quoteIndex = 0;
+    let secondsLeft = 60;
+    let isQuotePaused = false;
+    let fontScale = 1;
+
+    // Navigasi Halaman (Beranda vs Halaman Terpisah Doa & Hikmah)
+    function switchPage(pageName) {
+      const feedEl = document.getElementById("page-feed");
+      const doaEl = document.getElementById("page-doa");
+      const navFeed = document.getElementById("navFeedBtn");
+      const navDoa = document.getElementById("navDoaBtn");
+
+      if (pageName === "doa") {
+        feedEl.classList.add("hidden");
+        doaEl.classList.remove("hidden");
+        navDoa.classList.add("active");
+        navFeed.classList.remove("active");
+      } else {
+        doaEl.classList.add("hidden");
+        feedEl.classList.remove("hidden");
+        navFeed.classList.add("active");
+        navDoa.classList.remove("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("navFeedBtn").addEventListener("click", () => switchPage("feed"));
+    document.getElementById("navDoaBtn").addEventListener("click", () => switchPage("doa"));
+    document.getElementById("goDoaBtn").addEventListener("click", () => switchPage("doa"));
+    document.getElementById("backFeedBtn").addEventListener("click", () => switchPage("feed"));
+
+    // Tema & Ukuran Huruf
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    document.getElementById("fontSizeBtn").addEventListener("click", () => {
+      fontScale = fontScale >= 1.2 ? 1 : Number((fontScale + 0.1).toFixed(1));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+
+    // Modal Adab Anti-Bullying
+    const adabModal = document.getElementById("adabModal");
+    document.getElementById("openAdabBtn").addEventListener("click", () => adabModal.classList.add("show"));
+    document.getElementById("closeAdabBtn").addEventListener("click", () => adabModal.classList.remove("show"));
+    document.getElementById("agreeAdabBtn").addEventListener("click", () => adabModal.classList.remove("show"));
+
+    // Kalender Ganda, Waktu Shalat & Countdown
+    function renderDatesAndPrayers() {
+      const now = new Date();
+      document.getElementById("masehiDate").textContent = now.toLocaleDateString("id-ID", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+
+      try {
+        const hijri = new Intl.DateTimeFormat("id-ID-u-ca-islamic", {
+          day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+        document.getElementById("hijriDate").textContent = `${hijri} H`;
+      } catch {
+        document.getElementById("hijriDate").textContent = "Kalender Hijriyah Aktif";
+      }
+
+      const cityKey = document.getElementById("citySelect").value;
+      const sched = PRAYER_SCHEDULES[cityKey] || PRAYER_SCHEDULES.bogor;
+      const slots = [
+        ["Imsak", sched.imsak],
+        ["Subuh", sched.subuh],
+        ["Dzuhur", sched.dzuhur],
+        ["Ashar", sched.ashar],
+        ["Maghrib/Buka", sched.maghrib],
+        ["Isya", sched.isya]
+      ];
+
+      document.getElementById("prayerGrid").innerHTML = slots.map(([name, time]) =>
+        `<div class="prayer-slot"><span>${name}</span><strong>${time}</strong></div>`
+      ).join("");
+
+      // Hitung mundur ke waktu shalat terdekat berikutnya hari ini
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      let upcoming = null;
+      for (const [name, timeStr] of slots) {
+        const [hh, mm] = timeStr.split(":").map(Number);
+        const targetMins = hh * 60 + mm;
+        if (targetMins > nowMins) {
+          upcoming = { name, timeStr, diff: targetMins - nowMins };
+          break;
+        }
+      }
+
+      if (upcoming) {
+        const jam = Math.floor(upcoming.diff / 60);
+        const mnt = upcoming.diff % 60;
+        const durText = jam > 0 ? `${jam} jam ${mnt} menit lagi` : `${mnt} menit lagi`;
+        document.getElementById("countdownText").textContent = `${durText} menuju ${upcoming.name} (${upcoming.timeStr})`;
+      } else {
+        document.getElementById("countdownText").textContent = `Jadwal hari ini telah selesai • Menuju Imsak (${sched.imsak})`;
+      }
+    }
+
+    document.getElementById("citySelect").addEventListener("change", renderDatesAndPrayers);
+
+    // Rotasi Kata Bijak Setiap 1 Menit (60 Detik)
+    function renderQuote() {
+      const q = QUOTES[quoteIndex % QUOTES.length];
+      document.getElementById("quoteSource").textContent = q.source;
+      document.getElementById("quoteBody").textContent = `“${q.text}”`;
+      document.getElementById("previewQuote").textContent = `“${q.text}” — ${q.source}`;
+      document.getElementById("quoteTimerText").textContent = isQuotePaused
+        ? `Dijeda (${secondsLeft} dtk tersisa)`
+        : `Berganti dalam ${secondsLeft} detik`;
+    }
+
+    setInterval(() => {
+      if (!isQuotePaused) {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          quoteIndex = (quoteIndex + 1) % QUOTES.length;
+          secondsLeft = 60;
+        }
+      }
+      renderQuote();
+    }, 1000);
+
+    document.getElementById("togglePauseQuoteBtn").addEventListener("click", (e) => {
+      isQuotePaused = !isQuotePaused;
+      e.target.textContent = isQuotePaused ? "▶ Lanjut" : "⏸ Jeda";
+      renderQuote();
+    });
+
+    document.getElementById("nextQuoteBtn").addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % QUOTES.length;
+      secondsLeft = 60;
+      renderQuote();
+    });
+
+    document.getElementById("copyQuoteBtn").addEventListener("click", () => {
+      const q = QUOTES[quoteIndex % QUOTES.length];
+      navigator.clipboard?.writeText(`"${q.text}" — ${q.source}`);
+      alert("Kutipan disalin ke clipboard.");
+    });
+
+    // Render Daftar Doa
+    function renderDoaList() {
+      document.getElementById("doaList").innerHTML = DOA_LIST.map((d) => `
+        <div style="border:1px solid var(--border); border-radius:12px; padding:12px; background:var(--bg);">
+          <strong>${d.title}</strong>
+          <div class="arabic">${d.arabic}</div>
+          <div class="latin">${d.latin}</div>
+          <div style="font-size:0.9rem;"><strong>Artinya:</strong> ${d.meaning}</div>
+        </div>
+      `).join("");
+    }
+
+    // Kompresi Gambar Ringan di Sisi Klien
+    function compressImage(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Render Feed Komunitas
+    function renderFeed() {
+      const filtered = activeCategory === "Semua"
+        ? posts
+        : posts.filter((p) => p.category === activeCategory);
+
+      document.getElementById("feedList").innerHTML = filtered.map((p) => {
+        const reactButtons = Object.entries(p.reactions).map(([label, count]) =>
+          `<button class="btn btn-sm" onclick="addReaction(${p.id}, '${label}')">${label} (${count})</button>`
+        ).join("");
+
+        const commentsHtml = p.comments.map((c) => `<div class="comment-item">💬 ${c}</div>`).join("");
+
+        return `
+          <article class="card">
+            <div class="post-head">
+              <div>
+                <strong>${p.author}</strong>
+                <div style="font-size:0.8rem; color:var(--muted);">${p.location || "Lingkup Komunitas"}</div>
+              </div>
+              <span class="cat-tag">${p.category}</span>
+            </div>
+            <p style="margin:6px 0;">${p.content}</p>
+            ${p.photo ? `<img src="${p.photo}" alt="Foto kabar" class="post-img" />` : ""}
+            <div class="reactions">${reactButtons}</div>
+            <div class="comment-list">
+              ${commentsHtml}
+              <div style="display:flex; gap:6px; margin-top:8px;">
+                <input type="text" id="cmt-${p.id}" placeholder="Tulis balasan yang santun &amp; menguatkan..." style="padding:7px 10px; font-size:0.85rem;" />
+                <button class="btn btn-primary btn-sm" onclick="addComment(${p.id})">Kirim</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.addReaction = (id, label) => {
+      const target = posts.find((x) => x.id === id);
+      if (target) {
+        target.reactions[label] = (target.reactions[label] || 0) + 1;
+        renderFeed();
+      }
+    };
+
+    window.addComment = (id) => {
+      const input = document.getElementById(`cmt-${id}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const target = posts.find((x) => x.id === id);
+      if (target) {
+        target.comments.push(text);
+        input.value = "";
+        renderFeed();
+      }
+    };
+
+    document.getElementById("categoryBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#categoryBar .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderFeed();
+    });
+
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const author = document.getElementById("authorInput").value.trim();
+      const category = document.getElementById("categoryInput").value;
+      const location = document.getElementById("locationInput").value.trim();
+      const content = document.getElementById("contentInput").value.trim();
+      const file = document.getElementById("photoInput").files[0];
+      const photo = await compressImage(file);
+
+      posts.unshift({
+        id: Date.now(),
+        author,
+        category,
+        location: location || "Baru saja dibagikan",
+        content,
+        photo,
+        reactions: { "Mantap Jiwa": 1, "Ngiler Pol": 0, "Info Valid": 0, "Gas Merapat": 0 },
+        comments: []
+      });
+
+      e.target.reset();
+      renderFeed();
+    });
+
+    // Inisialisasi awal
+    renderDatesAndPrayers();
+    setInterval(renderDatesAndPrayers, 30000);
+    renderQuote();
+    renderDoaList();
+    renderFeed();
+  </script>
+</body>
+</html>
